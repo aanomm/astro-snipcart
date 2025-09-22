@@ -1,0 +1,38 @@
+---
+import { PageLink } from "@lloydjatkinson/astro-snipcart-design-system/src/types";
+
+export interface Props {
+  readonly storeName?: string;
+  readonly links?: readonly PageLink[];
+}
+
+const { storeName, links = [] } = Astro.props as Props;
+---
+
+<footer
+  class="pt-10 bg-cover bg-center bg-no-repeat"
+  style="background-image: url('/assets/images/header-bg.jpg');"
+>
+  <div class="max-w-7xl mx-auto py-12 px-4 overflow-hidden sm:px-6 lg:px-8">
+    <nav aria-label="Footer">
+      <div
+        class="flex flex-row justify-center flex-wrap gap-3 md:gap-4 lg:gap-16"
+      >
+        {
+          links.map((link) => (
+            <a
+              href={link.to}
+              class="font-bold text-2xl tracking-tighter text-black hover:underline"
+            >
+              {link.label}
+            </a>
+          ))
+        }
+      </div>
+    </nav>
+    <p class="mt-8 text-center text-base text-black">
+      {storeName} © 2025
+    </p>
+    <p class="mt-1 text-center text-base text-black">Website by LaneBrain</p>
+  </div>
+</footer>

@@ -1,0 +1,26 @@
+---
+// Custom Spodooki Banner using design system components
+export interface Props {
+  readonly message: string;
+  readonly color?: string;
+}
+
+const { message, color = "#E7A6CE" } = Astro.props as Props;
+---
+
+{
+  message?.length > 0 && (
+    <div
+      class="relative border-b-4 border-white"
+      style={`background-color: ${color};`}
+    >
+      <div class="max-w-7xl mx-auto py-2 px-3">
+        <div class="sm:text-center">
+          <p class="font-medium text-white text-xl font-CaveatBrush">
+            <span class="">{message}</span>
+          </p>
+        </div>
+      </div>
+    </div>
+  )
+}

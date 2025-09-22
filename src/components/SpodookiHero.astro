@@ -1,0 +1,43 @@
+---
+import { Text, Stack } from '@lloydjatkinson/astro-snipcart-design-system/astro';
+
+export interface Props {
+    readonly title: string;
+    readonly subtitle: string;
+    readonly image: string;
+}
+
+const { title, subtitle, image } = Astro.props as Props;
+---
+
+<section class="relative bg-gray-50">
+    <div class="max-w-7xl mx-auto">
+        <div class="text-center">
+            <div class="mb-8">
+                <img 
+                    src={image} 
+                    alt="Spodooki Cards" 
+                    class="w-full h-auto rounded-lg shadow-lg"
+                />
+            </div>
+            <Stack
+                direction="vertical"
+                gap={{
+                    mobile: 'large'
+                }}>
+                <Text
+                    as="h1"
+                    size="xlarge"
+                    weight="strong"
+                    tracking="tighter">
+                    {title}
+                </Text>
+                <Text
+                    size="large"
+                    tone="muted">
+                    {subtitle}
+                </Text>
+            </Stack>
+        </div>
+    </div>
+</section>

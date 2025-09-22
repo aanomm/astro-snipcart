@@ -1,0 +1,26 @@
+---
+import type { SnipcartProduct, ProductMeta } from '@lloydjatkinson/astro-snipcart';
+import { ProductPageWithSizePicker } from '@lloydjatkinson/astro-snipcart-design-system/astro';
+import SpodookiStorePageLayout from './SpodookiStorePageLayout.astro';
+
+import { headerPageLinks, footerPageLinks } from './config';
+import SpodookiBanner from '../components/SpodookiBanner.astro';
+
+export type Props = SnipcartProduct & ProductMeta & { bannerColor?: string };
+const product = Astro.props.content as Props;
+const bannerColor = product.bannerColor || '#E7A6CE'; // Default to Spodooki pink
+---
+<SpodookiStorePageLayout
+    title={ product.name }
+    description={ product.description }
+    headerLinks={ headerPageLinks }
+    footerLinks={ footerPageLinks }
+    image={ product.image }
+    storeName="Spodooki Swap Cards"
+    logoUrl="/assets/images/logo-big.jpg">
+    <SpodookiBanner message="Spodooki is back online and selling now." color={bannerColor} slot="banner" />
+    <ProductPageWithSizePicker
+        { ...product }>
+        <slot />
+    </ProductPageWithSizePicker>
+</SpodookiStorePageLayout>

@@ -1,0 +1,81 @@
+/* Spodooki Custom Theme */
+
+/* Override design system color variables if they exist */
+:root {
+  --color-primary: #649300; /* Spodooki green */
+  --color-secondary: #e298bb; /* Spodooki pink */
+}
+
+/* Clean approach - let Tailwind handle the colors through theme configuration */
+
+/* Custom component styles using new brand colors */
+.spodooki-card {
+  @apply bg-white border-2 border-spodooki-green rounded-card p-card shadow-lg;
+}
+
+.spodooki-button {
+  @apply bg-spodooki-green hover:bg-spodooki-green-dark text-white px-6 py-3 rounded-card font-medium transition-colors;
+}
+
+.spodooki-button-pink {
+  @apply bg-spodooki-pink hover:bg-spodooki-pink-dark text-white px-6 py-3 rounded-card font-medium transition-colors;
+}
+
+/* Apply CaveatBrush font to footer navigation links - TEMPORARILY DISABLED */
+/* footer nav a {
+    font-family: 'CaveatBrush', sans-serif;
+} */
+
+/* Apply CaveatBrush font and tighter tracking to all navigation links - TEMPORARILY DISABLED */
+/* header nav ul li a,
+header nav a,
+footer nav a,
+footer a,
+footer * a,
+banner {
+    font-family: 'CaveatBrush', sans-serif !important;
+    letter-spacing: -0.05em !important;
+} */
+
+/* Force CaveatBrush on menu items with Tailwind class - TEMPORARILY DISABLED */
+/* .font-menu,
+.font-menu a,
+.font-menu li a {
+    font-family: 'CaveatBrush', sans-serif !important;
+} */
+
+/* Make footer menu links bigger to match header */
+/*footer nav a,
+footer a {
+    font-size: 2.25rem !important;
+    line-height: 2.75rem !important;
+} */
+
+/* Aggressive footer link styling */
+/* footer * {
+    font-size: 2.25rem !important;
+    line-height: 2.75rem !important;
+    font-family: 'CaveatBrush', sans-serif !important;
+} */
+
+/* Logo tagline override - removed, now using SpodookiText component */
+
+/* Cart styling - smaller icon, CaveatBrush font for counter */
+.snipcart-checkout svg {
+    width: 1.5rem !important; /* h-6 w-6 - back to original size */
+    height: 1.5rem !important;
+}
+
+/* Cart font styling now handled by font-menu class in HTML */
+
+/* Cart size styling - font handled by font-menu class in HTML */
+/* .snipcart-items-count {
+    font-size: 2.25rem !important;
+    line-height: 2.75rem !important;
+} */
+
+/* Make cart icon bigger to match */
+.snipcart-checkout svg {
+    width: 2.25rem !important; /* h-9 w-9 */
+    height: 2.25rem !important;
+}

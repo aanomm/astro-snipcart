@@ -1,0 +1,65 @@
+---
+import SpodookiPageLayout from '../layouts/SpodookiPageLayout.astro';
+import { headerPageLinks, footerPageLinks } from '../layouts/config';
+
+---
+
+<SpodookiPageLayout
+    title="About - Spodooki Swap Cards"
+    description="Learn about Spodooki Swap Cards and our amazing card series"
+    headerLinks={headerPageLinks}
+    footerLinks={footerPageLinks}
+    storeName="Spodooki Swap Cards"
+    logoUrl="/assets/images/logo.png">
+    
+    <div class="max-w-4xl mx-auto">
+        <div class="text-center mb-12">
+            <h1 class="text-4xl font-bold text-gray-900 mb-4">
+                ✨ About Spodooki ✨
+            </h1>
+            <p class="text-xl text-gray-600">
+                Discover the magic ✨ of collecting with our beautiful card series
+            </p>
+        </div>
+
+        <div class="prose prose-lg mx-auto">
+            <h2>Our Story</h2>
+            <p>
+                Spodooki Swap Cards brings you beautifully designed trading cards that capture imagination 
+                and inspire collectors of all ages. Each series is carefully crafted with stunning artwork and 
+                rare foil cards that make every pack opening an exciting surprise.
+            </p>
+
+            <h2>Our Card Series</h2>
+            <div class="grid md:grid-cols-3 gap-8 not-prose my-8">
+                <div class="text-center">
+                    <h3 class="text-lg font-semibold text-green-600 mb-2">Mint Series</h3>
+                    <p class="text-gray-600">100 different cards featuring 3 rare silver foil cards: a ballerina, a bird, and a pony.</p>
+                </div>
+                <div class="text-center">
+                    <h3 class="text-lg font-semibold text-pink-600 mb-2">Pink Series</h3>
+                    <p class="text-gray-600">72 different cards to collect with 2 rare gold foil unicorn cards.</p>
+                </div>
+                <div class="text-center">
+                    <h3 class="text-lg font-semibold text-blue-600 mb-2">Sapphire Series</h3>
+                    <p class="text-gray-600">108 different cards featuring 3 rare gold foil cards: a Japanese queen, nautilus shell, and macro pansy.</p>
+                </div>
+            </div>
+
+            <h2>Why Collect Spodooki Cards?</h2>
+            <ul>
+                <li><strong>Beautiful Artwork:</strong> Each card features stunning, original artwork</li>
+                <li><strong>Rare Cards:</strong> Special foil cards add excitement to every pack</li>
+                <li><strong>Trading Fun:</strong> Swap duplicates with friends to complete your collection</li>
+                <li><strong>Quality Materials:</strong> Premium card stock ensures durability</li>
+                <li><strong>Protective Albums:</strong> Keep your collection safe and beautifully displayed</li>
+            </ul>
+
+            <h2>Start Your Collection Today</h2>
+            <p>
+                Whether you're a seasoned collector or just starting out, Spodooki cards offer something special 
+                for everyone. Browse our collection and start your collecting journey today!
+            </p>
+        </div>
+    </div>
+</SpodookiPageLayout>

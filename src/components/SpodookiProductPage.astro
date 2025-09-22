@@ -1,0 +1,69 @@
+---
+import {
+  SnipcartProduct,
+  ProductMeta,
+  SnipcartProductWithProductMeta,
+} from "@lloydjatkinson/astro-snipcart";
+import { Product } from "@lloydjatkinson/astro-snipcart/astro";
+
+import {
+  Text,
+  Price,
+  Stack,
+} from "@lloydjatkinson/astro-snipcart-design-system/astro";
+
+export type Props = SnipcartProductWithProductMeta & {
+  readonly relatedProducts?: readonly SnipcartProductWithProductMeta[];
+  readonly buttonColor?: string;
+};
+
+const {
+  id,
+  name,
+  description,
+  image,
+  price,
+  originalPrice,
+  currency,
+  relatedProducts,
+  buttonColor = "#E7A6CE",
+} = Astro.props as Props;
+const product = Astro.props as SnipcartProduct & ProductMeta;
+---
+
+<div>
+  <section class="grid grid-cols-1 sm:grid-cols-[2fr_3fr] gap-0">
+    <div>
+      <img class="mt-1.5 py-3" src={image} />
+    </div>
+    <div class="p-6">
+      <div class="space-y-4">
+        <div class="space-y-2">
+          <Text as="h1" size="xlarge" weight="strong" tracking="tighter">
+            {name}
+          </Text>
+          <Price
+            currency={currency}
+            price={price}
+            size="large"
+            originalPrice={originalPrice}
+          />
+        </div>
+        <div class="flex flex-grow">
+          <Product {...product}>
+            <button
+              class="inline-flex items-center px-4 py-2 text-center justify-center flex-grow hover:brightness-90 active:brightness-75 transition-all"
+              style={`background-color: ${buttonColor}; color: white;`}
+            >
+              <Text weight="regular" tone="white"> Buy </Text>
+            </button>
+          </Product>
+        </div>
+        <div class="prose">
+          <slot />
+        </div>
+      </div>
+    </div>
+  </section>
+  <!-- Related products section removed for now -->
+</div>

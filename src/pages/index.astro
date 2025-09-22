@@ -1,0 +1,132 @@
+---
+import SpodookiStorePageLayout from "../layouts/SpodookiStorePageLayout.astro";
+
+import {
+  Stack,
+  Storefront,
+  Text,
+  Link,
+} from "@lloydjatkinson/astro-snipcart-design-system/astro";
+import { ProductMeta, SnipcartProduct } from "@lloydjatkinson/astro-snipcart";
+
+import { headerPageLinks, footerPageLinks } from "../layouts/config";
+import SpodookiBanner from "../components/SpodookiBanner.astro";
+import SpodookiHero from "../components/SpodookiHero.astro";
+
+const products = (
+  await Astro.glob<SnipcartProduct & ProductMeta>("../pages/products/*.md")
+).map((markdownProduct) => ({ ...markdownProduct.frontmatter }));
+
+// sort products by cheapest first
+const sortedProducts = [...products].sort((a, b) => a.price - b.price);
+
+const welcome = "Spodooki is BACK ONLINE SELLING CARDS!";
+---
+
+<SpodookiStorePageLayout
+  title="Spodooki"
+  description={welcome}
+  headerLinks={headerPageLinks}
+  footerLinks={footerPageLinks}
+  storeName="Spodooki Swap Cards"
+  logoUrl="/assets/images/logo.png"
+  image="/assets/images/t-shirts-on-hangers.jpg"
+>
+  <div slot="banner">
+    <SpodookiBanner message={`✨✨✨ ${welcome} ✨✨✨`} />
+  </div>
+  <!-- New single-column hero -->
+  <SpodookiHero
+    title="Spodooki Swap Cards"
+    subtitle="Collect, trade, and discover rare cards in our limited-time collection!"
+    image="/assets/images/cards-hero.jpg"
+  />
+
+  <!-- Products grid -->
+  <div class="bg-white max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+    <div
+      class="grid gap-y-4 gap-x-2 sm:gap-x-6 sm:gap-y-10 lg:gap-x-8 grid-cols-2 md:grid-cols-2 lg:grid-cols-3"
+    >
+      {
+        sortedProducts.map((product) => (
+          <div class="group relative">
+            <div class="w-full min-h-80 aspect-square overflow-hidden lg:h-80">
+              <img
+                src={product.image}
+                alt={product.name}
+                class="w-full h-full object-center object-cover group-hover:opacity-75"
+              />
+            </div>
+            <div class="mt-4 flex justify-between">
+              <div>
+                <Text size="small" weight="medium">
+                  <a href={`/products/${product.id}`}>
+                    <span aria-hidden="true" class="absolute inset-0" />
+                    {product.name}
+                  </a>
+                </Text>
+              </div>
+              <Text size="small" weight="medium">
+                {product.currency === "USD" ? "$" : "A$"}
+                {product.price}
+              </Text>
+            </div>
+          </div>
+        ))
+      }
+    </div>
+  </div>
+
+  <!-- Original Storefront component (commented out) -->
+  <!--
+	<Storefront
+		title="Spodooki"
+		description="Spodooki Swap Cards"
+		heroHeading="The here and now"
+		heroSubHeading={ welcome }
+		heroImage="/assets/images/t-shirts-on-hangers.jpg"
+		products={ sortedProducts }>
+		<Stack
+			direction="vertical"
+			gap={{
+				mobile: 'large'
+			}}>
+			<Text tone="informational">
+				This is an optional design system for the Astro Snipcart E-commerce integration.
+				The design system is E-commerce orientated enabling developers to build their own E-commerce store.
+				The integration can be used with or without this design system.
+			</Text>
+			<Text weight="medium">
+				Start selling products with some HTML and Astro components in minutes! This site was made using this design system.
+			</Text>
+			<Stack
+				direction="vertical"
+				gap={{
+					mobile: 'small'
+				}}>
+				<Link to="https://astro-snipcart.vercel.app/en/introduction">
+					<Text decoration="underline" tone="positive">
+						Documentation
+					</Text>
+				</Link>
+				<Link to="/design">
+					<Text decoration="underline" tone="positive" weight="medium">
+						Documentation - Component Explorer 🚀
+					</Text>
+				</Link>
+				<Link to="https://snipcart.com/">
+					<Text decoration="underline" tone="positive">
+						Snipcart Documentation
+					</Text>
+				</Link>
+			</Stack>
+			<Link to="https://twitter.com/lloydjatkinson">
+				<Text
+					decoration="underline">
+					Made with ♥ by @lloydjatkinson
+				</Text>
+			</Link>
+		</Stack>
+	</Storefront>
+	-->
+</SpodookiStorePageLayout>
